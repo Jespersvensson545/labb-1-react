@@ -162,6 +162,10 @@
   opacity: 0.55;
 }
 
+.todo-item.completed input[type='checkbox'] {
+  accent-color: #109c30;
+}
+
 .todo-item input[type='checkbox'] {
   width: 18px;
   height: 18px;
