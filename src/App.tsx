@@ -76,7 +76,7 @@ function App() {
                 {error && (
                     <div role='alert' className='error-banner'>
                         <span>{error}</span>
-                        <button onClick={() => setError(null)} aria-label="stäng felmedelande"></button>
+                        <button onClick={() => setError(null)} aria-label="stäng felmedelande">x</button>
                     </div>
                 )}
 
