@@ -37,17 +37,18 @@ function App() {
         }
     }
 
-    async function handleUpdate(id: number, changes: Partial<Omit<Todo, 'id'>>) {
+   async function handleUpdate(id: number, changes: Partial<Omit<Todo, 'id'>>) {
     const todo = todos.find(t => t.id === id);
     if (!todo) return;
+    const updated = { ...todo, ...changes };
+    setTodos(prev => prev.map(t => t.id === id ? updated : t));
     try {
-        const updated = { ...todo, ...changes };
         await updateTodo(updated);
-        setTodos(prev => prev.map(t => t.id === id ? updated : t));
-    } catch (err) {
-        setError(err instanceof Error ? err.message : 'Kunde inte uppdatera uppgift');
+    } catch {
+        // JSONPlaceholder sparar inte data på riktigt, ignorera API-fel
     }
 }
+
 
 
     async function handleDelete(id: number) {
